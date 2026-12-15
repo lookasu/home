@@ -2,11 +2,26 @@ document.querySelector("#copyright-year").textContent = new Date().getFullYear()
 
 const logo = document.querySelector('.logo');
 const surprise = document.querySelector('#surprise');
+
+function setDarkMode(dark) {
+  document.body.classList.toggle('dark', dark);
+  logo.setAttribute('aria-pressed', String(dark));
+  if (surprise) surprise.hidden = !dark;
+}
+
 logo.disabled = false;
 logo.addEventListener('click', () => {
-  const dark = document.body.classList.toggle('dark');
-  logo.setAttribute('aria-pressed', String(dark));
-  surprise.hidden = !dark;
+  const dark = !document.body.classList.contains('dark');
+  setDarkMode(dark);
+  try {
+    sessionStorage.setItem('dark', String(dark));
+  } catch { /* The toggle still works when storage is blocked. */ }
+});
+
+window.addEventListener('pageshow', () => {
+  try {
+    setDarkMode(sessionStorage.getItem('dark') === 'true');
+  } catch { /* Keep the current theme. */ }
 });
 
 const menu = document.querySelector('.menu');
@@ -23,7 +38,7 @@ function updateNavigation() {
   }
 }
 
-if ('popover' in links) {
+if (links && 'popover' in links) {
   updateNavigation();
   mobile.addEventListener('change', updateNavigation);
 }
