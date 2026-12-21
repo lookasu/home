@@ -166,10 +166,20 @@ footer { margin-top: 32px; font-size: .82rem; font-style: italic; }
   }
   #overflow a { justify-content: start; gap: 12px; min-height: 44px; padding: 0 12px; }
   #overflow svg { flex: none; width: 20px; height: 20px; }
-  #surprise { display: flex; width: 100%; height: auto; gap: 12px; padding: 8px 12px; }
+  #surprise {
+    order: 1;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: auto;
+    margin-top: 16px;
+    gap: 8px;
+  }
+  #surprise svg { flex: none; width: 20px; height: 20px; }
   #surprise-hint {
     position: static;
     visibility: visible;
+    width: auto;
     padding: 0;
     background: transparent;
     color: inherit;

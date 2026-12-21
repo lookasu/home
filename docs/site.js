@@ -37,8 +37,8 @@ function updateNavigation() {
   menu.hidden = !mobile.matches;
   surprise.tabIndex = mobile.matches ? -1 : 0;
   if (mobile.matches) {
-    links.replaceChildren(...shortcuts);
-    overflow.replaceChildren(...otherLinks, surprise);
+    links.replaceChildren(...shortcuts, surprise);
+    overflow.replaceChildren(...otherLinks);
   } else {
     if (overflow.matches(':popover-open')) overflow.hidePopover();
     links.replaceChildren(...items);
