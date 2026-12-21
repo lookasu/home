@@ -26,19 +26,26 @@ window.addEventListener('pageshow', () => {
 
 const menu = document.querySelector('.menu');
 const links = document.querySelector('#links');
+const overflow = document.querySelector('#overflow');
 const mobile = matchMedia('(max-width: 600px)');
+const items = Array.from(document.querySelectorAll('#links > *'));
+const shortcuts = items.filter(item => item.dataset.priority)
+  .sort((a, b) => a.dataset.priority - b.dataset.priority);
+const otherLinks = items.filter(item => item.matches('a:not([data-priority])'));
 
 function updateNavigation() {
+  menu.hidden = !mobile.matches;
+  surprise.tabIndex = mobile.matches ? -1 : 0;
   if (mobile.matches) {
-    links.popover = 'auto';
-    menu.hidden = false;
+    links.replaceChildren(...shortcuts);
+    overflow.replaceChildren(...otherLinks, surprise);
   } else {
-    links.removeAttribute('popover');
-    menu.hidden = true;
+    if (overflow.matches(':popover-open')) overflow.hidePopover();
+    links.replaceChildren(...items);
   }
 }
 
-if (links && 'popover' in links) {
+if (overflow && 'popover' in overflow) {
   updateNavigation();
   mobile.addEventListener('change', updateNavigation);
 }

@@ -31,7 +31,7 @@ button { border: 0; background: transparent; color: inherit; cursor: pointer; }
 .logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 #links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
-#links a {
+nav a {
   position: relative;
   display: flex;
   align-items: center;
@@ -42,22 +42,7 @@ button { border: 0; background: transparent; color: inherit; cursor: pointer; }
   color: inherit;
   text-decoration: none;
 }
-#links svg { width: 26px; height: 26px; fill: currentColor; }
-#links a span {
-  position: absolute;
-  top: 100%;
-  z-index: 1;
-  width: max-content;
-  padding: 3px 7px;
-  border-radius: 4px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: .8rem;
-  opacity: 0;
-  pointer-events: none;
-}
-#links a:hover span, #links a:focus-visible span { opacity: 1; }
-
+nav svg { width: 26px; height: 26px; fill: currentColor; }
 #projects { margin: auto; min-height: auto; padding: 32px 0; }
 #projects .logo { width: clamp(72px, 17vh, 160px); }
 #projects h1 { margin: 20px 0; font-size: 2rem; }
@@ -103,21 +88,48 @@ footer { margin-top: 32px; font-size: .82rem; font-style: italic; }
 
 @media (width > 600px) {
   nav { margin: 24px -36px 0; }
+  nav .mobile { display: none; }
+  #links a span {
+    position: absolute;
+    top: 100%;
+    z-index: 1;
+    width: max-content;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: .8rem;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #links a:hover span, #links a:focus-visible span { opacity: 1; }
 }
 
 @media (max-width: 600px) {
-  body:has(.menu) { padding-top: 76px; }
+  body:has(.menu) { padding-top: min(9dvh, 76px); }
   .logo { max-width: min(68vw, 250px); }
-  .menu {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    padding: 0;
-    border-radius: 50%;
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-self: center;
+    width: min(100%, 20rem);
+    margin-top: 24px;
+  }
+  nav .desktop { display: none; }
+  #links { display: contents; }
+  #links a, .menu {
+    display: flex;
+    flex: 0 0 20%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: max(44px, 3.5rem);
+    min-height: 60px;
+    padding: 5px 0;
+    border-radius: 6px;
+    font: 500 .8125rem/1.38 system-ui, sans-serif;
   }
   .menu span, .menu span::before, .menu span::after {
     display: block;
@@ -126,37 +138,40 @@ footer { margin-top: 32px; font-size: .82rem; font-style: italic; }
     border-radius: 2px;
     background: currentColor;
   }
-  .menu span { position: relative; }
+  .menu span { position: relative; margin: 12px 0; }
   .menu span::before, .menu span::after { content: ""; position: absolute; left: 0; }
   .menu span::before { top: -7px; }
   .menu span::after { top: 7px; }
   nav:has(:popover-open) .menu span { background: transparent; }
   nav:has(:popover-open) .menu span::before { top: 0; transform: rotate(45deg); }
   nav:has(:popover-open) .menu span::after { top: 0; transform: rotate(-45deg); }
-  #links { display: grid; justify-content: stretch; text-align: left; }
-  #links[popover] {
-    position: absolute;
-    inset: 64px 12px auto auto;
+  #overflow:popover-open {
     width: min(14rem, calc(100% - 24px));
-    max-height: calc(100dvh - 80px);
+    max-height: max(72px, 100dvh - 12rem);
+    text-align: left;
+    overflow-wrap: anywhere;
     overflow: auto;
-    margin: 0;
     padding: 6px;
     border: 1px solid currentColor;
     border-radius: 12px;
     background: var(--paper);
     color: var(--ink);
   }
-  #links[popover]:not(:popover-open) { display: none; }
-  #links a { justify-content: start; gap: 12px; min-height: 44px; padding: 0 12px; }
-  #links svg { width: 20px; height: 20px; }
-  #links a span {
+  @supports (bottom: anchor(top)) {
+    #overflow {
+      position-anchor: auto;
+      inset: auto min(anchor(right), max(12px, 100% - 14rem - 12px)) calc(anchor(top) + 6px) auto;
+      margin: 0;
+    }
+  }
+  #overflow a { justify-content: start; gap: 12px; min-height: 44px; padding: 0 12px; }
+  #overflow svg { flex: none; width: 20px; height: 20px; }
+  #surprise { display: flex; width: 100%; height: auto; gap: 12px; padding: 8px 12px; }
+  #surprise-hint {
     position: static;
-    width: auto;
+    visibility: visible;
     padding: 0;
     background: transparent;
     color: inherit;
-    font-size: 1rem;
-    opacity: 1;
   }
 }
